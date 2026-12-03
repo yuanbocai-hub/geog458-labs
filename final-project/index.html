@@ -439,6 +439,30 @@ html {scroll-padding-top:var(--evidence-nav-height, 40px)}
   .map-column {top:calc(var(--evidence-nav-height, 40px) + 10px)}
 }
 </style>
+
+<style>
+.site-meta {display:grid;justify-items:end;gap:.18rem}
+.portfolio-return {
+  display:inline-block;
+  border:1px solid #91a9ad;
+  border-radius:.35rem;
+  padding:.25rem .55rem;
+  color:#234e58;
+  font-size:.84rem;
+  font-weight:700;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.portfolio-return:hover,
+.portfolio-return:focus-visible {background:#dceee9;text-decoration:underline}
+@media(max-width:940px) {
+  .site-header {flex-wrap:wrap}
+  .site-meta {justify-items:start}
+}
+@media(max-width:400px) {
+  .site-header .brand {white-space:normal}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -446,7 +470,10 @@ html {scroll-padding-top:var(--evidence-nav-height, 40px)}
   <nav aria-label="Chapters">
     <a href="#overview">Overview</a><a href="#rain">Regional Catchment Map</a><a href="#hours">Liulan Rainfall &amp; Timeline</a>
   </nav>
-  <span class="course">GEOG 458 · Zhiting Cai</span>
+  <div class="site-meta">
+    <a class="portfolio-return" href="https://yuanbocai-hub.github.io/mapping-portfolio/#mapping-disasters">← Back to Mapping Disasters</a>
+    <span class="course">GEOG 458 · Zhiting Cai</span>
+  </div>
 </header>
 <main id="top">
   <section class="hero" id="overview">

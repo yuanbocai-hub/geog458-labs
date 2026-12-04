@@ -195,8 +195,9 @@
 #hours .event-marker.dam-failure{background:#883d2c;border-color:#883d2c;color:#fff9e8;font-weight:700}
 #hours .event-marker.dam-failure:hover{background:#713224}
 
-#hours #hour-operations{height:5.55rem}
-#hours .event-caption{position:absolute;top:2.1rem;transform:translateX(-50%);margin:0;text-align:center;font-size:.7rem;line-height:1.28;color:#465f64}
+#hours #hour-operations{height:4.44rem}
+#hours #hour-operations .event-marker{top:.23rem;line-height:1.15;padding-block:.08rem}
+#hours .event-caption{position:absolute;top:1.68rem;transform:translateX(-50%);margin:0;text-align:center;font-size:.7rem;line-height:1.23;color:#465f64}
 #hours .design-caption{width:7rem;padding-top:.05rem}
 #hours .gate-caption{width:10.5rem;padding-top:.05rem;white-space:nowrap}
 #hours .release-caption{transform:none;text-align:left;width:6.8rem}
@@ -490,7 +491,6 @@ html {scroll-padding-top:var(--evidence-nav-height, 40px)}
 .daily-rain-credit { display:block }
 </style>
 <style>
-#hours #hour-operations {height:5.55rem}
 #hours .event-track.storage-track {height:8.2rem;color:#304c47}
 #hours .midnight-window {position:absolute;left:0;top:.35rem;width:var(--midnight)}
 #hours .window-clock {display:flex;justify-content:space-between;color:#52645f;font-size:.68rem;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -513,7 +513,109 @@ html {scroll-padding-top:var(--evidence-nav-height, 40px)}
 #hours .gain-scale i {display:block;width:calc(100% * 20 / 93.19);height:100%;background:#3d827b}
 #hours #storage-method {font-size:.83rem}
 </style>
-</head>
+<style>
+#hours #rainfall-0500 {scroll-margin-top:.24rem}
+#hours .hour-overview {display:grid;grid-template-columns:minmax(0,min(76vh,820px)) minmax(225px,360px);justify-content:center;align-items:start;gap:clamp(1rem,3vw,2.75rem)}
+#hours .hour-map-group,#hours .hour-sidebar {min-width:0}
+#hours .hour-overview .hour-scrub {margin:0 0 .9rem}
+#hours .hour-scrub label {display:block;font-size:clamp(1.06rem,1.45vw,1.28rem);line-height:1.22;text-wrap:balance}
+#hours #hour-scrub {
+  --thumb-size:28px;
+  --track-size:10px;
+  --fill-edge:calc(var(--thumb-size) / 2 + (100% - var(--thumb-size)) * var(--scrub-progress,0));
+  --scrub-rail:linear-gradient(to right,var(--accent) var(--fill-edge),#dfe7e3 var(--fill-edge));
+  appearance:none;
+  height:44px;
+  margin:.24rem 0 0;
+  background:transparent;
+}
+#hours #hour-scrub::-webkit-slider-runnable-track {height:var(--track-size);border-radius:999px;background:var(--scrub-rail)}
+#hours #hour-scrub::-webkit-slider-thumb {
+  appearance:none;
+  width:var(--thumb-size);
+  height:var(--thumb-size);
+  margin-top:calc((var(--track-size) - var(--thumb-size)) / 2);
+  border:2px solid var(--white);
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 1px var(--accent);
+}
+#hours #hour-scrub::-moz-range-track {height:var(--track-size);border-radius:999px;background:var(--scrub-rail)}
+#hours #hour-scrub::-moz-range-thumb {
+  box-sizing:border-box;
+  width:var(--thumb-size);
+  height:var(--thumb-size);
+  border:2px solid var(--white);
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 1px var(--accent);
+}
+#hours .scrub-labels {font-size:.8rem}
+@media(max-width:700px) {
+  #hours .hour-scrub label {font-size:.94rem}
+  #hours #hour-scrub {--thumb-size:26px;--track-size:8px}
+  #hours .scrub-labels {font-size:.72rem}
+}
+
+#hours .hour-overview .hour-pair {max-width:none;margin:0;gap:clamp(.45rem,1vw,.85rem)}
+#hours .hour-overview .rainfall-scale {
+  flex-direction:row;
+  flex-wrap:nowrap;
+  justify-content:center;
+  margin:.35rem 0 0;
+  font-size:clamp(.66rem,1.03vw,.76rem);
+  gap:clamp(.3rem,1vw,.7rem);
+}
+#hours .rainfall-scale span {flex:none;white-space:nowrap}
+#hours .rainfall-scale img {flex:0 1 380px;min-width:0;width:380px;height:auto}
+#hours .hour-sidebar #map-symbols {justify-content:flex-start;margin:.45rem 0;gap:.28rem .7rem}
+#hours .hour-sidebar .point-help,#hours .hour-sidebar #flow-balance-note {text-align:left;margin:.6rem 0 0;font-size:.8rem}
+#hours .hour-panel header {line-height:1.24;gap:.18rem .42rem}
+#hours .hour-panel .panel-mean {font-size:.81rem}
+#hours .event-timeline {margin-top:.5rem;padding-top:.42rem}
+#hours .hour-chart-heading {display:flex;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap}
+#hours .event-timeline h3 {font-size:clamp(1.2rem,2vw,1.65rem);margin:.1rem 0}
+#hours details.rain-method {margin:.15rem 0;font-size:.76rem;color:#48615e}
+#hours .rain-method[open] {flex-basis:100%}
+#hours .rain-method-body {
+  margin:.48rem 0 .65rem;
+  padding:.12rem .85rem;
+  max-width:86ch;
+  border-left:2px solid #8bad9f;
+  background:#f0f4ee;
+  color:#304946;
+  font-size:.87rem;
+  line-height:1.48;
+}
+#hours .rain-method-body p {margin:.55rem 0}
+#hours .rain-formula {display:flex;align-items:center;gap:.55rem;font:1.08rem Georgia,serif;padding:.14rem 0}
+#hours .rain-fraction {display:inline-grid;text-align:center}
+#hours .rain-fraction span {padding:.14rem .5rem}
+#hours .rain-fraction span:first-child {border-bottom:1px solid currentColor}
+
+#hours .rain-series-tools {gap:.2rem .6rem}
+#hours .rain-series-tools .evidence-key {margin:.22rem 0}
+#hours #hour-clock {height:1.7rem}
+#hours .chart-track,#hours .chart-y {height:clamp(140px,22vh,246px)}
+#hours #hour-levels {height:3.75rem;container:water-level / inline-size}
+#hours .level-mark {position:absolute;top:calc(.72rem + var(--depth) * 2.27rem);width:0;height:0}
+#hours .level-mark .event-marker {top:0;left:var(--label-offset,0px);transform:translate(-50%,-50%);font-size:.7rem;padding:.08rem .26rem;line-height:1.25}
+#hours .level-mark .event-marker.left {transform:translateY(-50%)}
+@container water-level (max-width:920px) {
+  #hours .level-mark[data-minute="700"] {--label-offset:-24px}
+  #hours .level-mark[data-minute="800"] {--label-offset:9px}
+  #hours .level-mark[data-minute="700"]::before {content:"";position:absolute;right:0;top:0;width:24px;border-top:1px solid #839f94}
+}
+@media(max-width:700px) {
+  #hours .hour-overview {grid-template-columns:minmax(0,1fr);gap:.4rem}
+  #hours .hour-sidebar {display:grid;grid-template-columns:1fr 1fr;gap:.1rem .65rem}
+  #hours .hour-sidebar .hour-scrub {grid-column:1/-1;margin:0;font-size:.8rem}
+  #hours .hour-sidebar #map-symbols {grid-row:span 2;margin:.1rem 0;font-size:.67rem;gap:.12rem .35rem}
+  #hours .hour-sidebar .point-help,#hours .hour-sidebar #flow-balance-note {margin:.1rem 0;font-size:.72rem}
+  #hours .hour-panel header {font-size:.82rem}
+  #hours .hour-panel .panel-mean {font-size:.73rem}
+}
+</style></head>
 <body>
 <header class="site-header">
   <a href="#top" class="brand">Zhenlong Mountain Flood Reconstruction</a>
@@ -706,24 +808,41 @@ html {scroll-padding-top:var(--evidence-nav-height, 40px)}
 <p class="hours-lead">Compare two hours across the same tributary catchments. The left map shows the earlier hour. Use the slider to step through the night.</p>
 <div class="hour-card">
 
-<div class="hour-scrub" id="rainfall-0500">
+<div class="hour-overview" id="rainfall-0500">
+<div class="hour-map-group">
+<div class="hour-pair" id="pair"></div>
+<div class="hour-key rainfall-scale"><span>Hourly rainfall (mm)</span><img id="legend" alt="Source rainfall colours, thresholds 5, 10, 15, 20, 30, 50 and 100 millimetres"></div>
+</div>
+<div class="hour-sidebar">
+<div class="hour-scrub">
   <label for="hour-scrub">Drag to compare consecutive hours</label>
   <input id="hour-scrub" type="range" min="0" max="11" step="1" value="1">
   <div class="scrub-labels" aria-hidden="true"><span>5 Jul · 23:00</span><span>6 Jul · 04:00</span><span>6 Jul · 10:00</span></div>
 </div>
-<div class="hour-pair" id="pair"></div><div class="hour-key" id="map-symbols"></div>
-<div class="hour-key rainfall-scale"><span>Hourly rainfall (mm)</span><img id="legend" alt="Source rainfall colours, thresholds 5, 10, 15, 20, 30, 50 and 100 millimetres"></div>
+<div class="hour-key" id="map-symbols"></div>
 <p id="selected-location" class="point-help" aria-live="polite">Click a dot in either map to change the rainfall line.</p>
-<p id="flow-balance-note" hidden>These maps show rainfall over the catchment. <a href="#failure-evidence">See the inflow proxy and estimated outflow in the dam timeline</a>.</p>
+<p id="flow-balance-note" hidden><a href="#failure-evidence">View inflow and outflow estimates</a></p>
+</div></div>
 <section class="event-timeline" id="failure-evidence" aria-labelledby="event-title">
-  <h3 id="event-title">Hourly rainfall over the Liulan catchment</h3>
-  <p class="note">We sampled the hourly rainfall maps at 29 locations. Each 30 m DEM land cell in the Liulan catchment takes the reading from its nearest location. Averaging cells with readings gives the area-weighted mean. Rainfall, reservoir levels and dam events share a Beijing-time axis. The two hatched hours are blank pending review. Select a level or event to see its source.</p>
-
+  <div class="hour-chart-heading"><h3 id="event-title">Hourly rainfall over the Liulan catchment</h3>
+  <details class="rain-method">
+    <summary>How hourly rainfall was estimated</summary>
+    <div class="rain-method-body">
+      <p><strong>Source readings.</strong> I transcribed one-hour rainfall depths at 29 grid locations from the China Meteorological Administration screenshots. The source maps use hexagonal interpolation, with rain-gauge observations among the inputs. The role of radar-derived rainfall in these particular frames remains unverified. <a href="https://k.data.cma.cn/mekb/?id=42665&amp;r=site%2Farticle">CMA documentation on multisource analysis</a></p>
+      <p><strong>Nearest-neighbour area weighting.</strong> After aligning the screenshots with the Liulan catchment, I assign each land cell the printed value nearest to its centre in the aligned image. Each land cell comes from the 30 m DEM grid and represents 900 m². A reading that represents more land therefore carries more weight. The 30 m spacing describes the terrain grid used to count area. The source rainfall detail still comes from the map readings.</p>
+      <div class="rain-formula" role="math" aria-label="Mean rainfall for hour t equals the sum of each valid rainfall depth times its assigned area, divided by the sum of those assigned areas.">
+        <span aria-hidden="true">R̄<sub>t</sub> =</span>
+        <span class="rain-fraction" aria-hidden="true"><span>∑<sub>i ∈ V(t)</sub> R<sub>i,t</sub> A<sub>i</sub></span><span>∑<sub>i ∈ V(t)</sub> A<sub>i</sub></span></span>
+      </div>
+      <p><var>R<sub>i,t</sub></var> is the rainfall depth in millimetres at map location <var>i</var> for hour <var>t</var>. <var>A<sub>i</sub></var> is the area assigned to that location inside the catchment, equal to its cell count × 900 m². <var>V(t)</var> includes the locations with readable values that hour. The calculation leaves cells assigned to unreadable values out of both sums and reports the area covered.</p>
+      <p><strong>Example.</strong> From 05:00 to 06:00 on 6 July, readable values covered the full 198.77 km² of modeled catchment land and gave a mean of 59.8 mm. The two hatched hours remain blank pending review. Rainfall, reservoir levels and events share a Beijing-time axis. Select a level or event to see its source.</p>
+    </div>
+  </details></div>
   <div class="rain-series-tools"><button id="timeline-size" type="button" hidden>Enlarge timeline</button><div id="rain-symbols" class="evidence-key"></div><button id="basin-rain-reset" type="button" hidden>Show catchment mean</button></div>
   <div class="axis-scroll" tabindex="0" aria-label="Scrollable timeline, 5 July 20:00 to 6 July 12:00">
     <div class="event-axis">
       <div class="track-label">Beijing time</div><div class="time-track" id="hour-clock"></div>
-      <div class="chart-y" aria-hidden="true"><strong>Rain (mm)</strong><span style="top:12px">120</span><span style="top:58.5px">90</span><span style="top:105px">60</span><span style="top:151.5px">30</span><span style="top:198px">0</span></div>
+      <div class="chart-y" aria-hidden="true"><strong>Rain (mm)</strong><span style="top:5.7692%">120</span><span style="top:28.1250%">90</span><span style="top:50.4808%">60</span><span style="top:72.8365%">30</span><span style="top:95.1923%">0</span></div>
       <div class="chart-track"><svg id="hour-chart" viewBox="0 0 960 208" preserveAspectRatio="none" role="img" aria-label="Hourly rainfall at the selected sample location, aligned with reservoir records"></svg></div>
       <div class="track-label">Hourly rain</div><div class="time-track rain-track" id="hour-rain"></div>
       <div class="track-label">Water level</div><div class="event-track" id="hour-levels"></div>
@@ -1784,7 +1903,8 @@ function render(){
   }
   map(id,selected[i]);
  });
- $('hour-scrub').setAttribute('aria-valuetext', selected.map(intervalHeading).join(' compared with '));
+ slider.setAttribute('aria-valuetext', selected.map(intervalHeading).join(' compared with '));
+ slider.style.setProperty('--scrub-progress', (slider.valueAsNumber - Number(slider.min)) / (Number(slider.max) - Number(slider.min)));
  const rows = d.points.map((point,i)=>{
   const row = document.createElement('tr');
   const heading = document.createElement('th');
@@ -2002,6 +2122,11 @@ band.className = 'event-band';
 band.style.left = leftAt(720);
 band.style.width = leftAt(30);
 $('hour-operations').append(band);
+const recordedLevels = d.events
+  .filter(event => ['Water level', 'Reported water level'].includes(event[3]))
+  .map(event => Number.parseFloat(event[2].replace('≈', '')));
+const minStage = Math.min(...recordedLevels);
+const stageRange = Math.max(...recordedLevels) - minStage;
 const eventButtons = d.events.map(([minute, date, short, title], index) => {
   const item = document.createElement('button');
   item.type = 'button';
@@ -2020,6 +2145,19 @@ const eventButtons = d.events.map(([minute, date, short, title], index) => {
     setPair(hour >= 0 ? hour : selectedHours()[0], index);
   };
   const track = [1, 3, 5].includes(index) || title === 'Dam Failure' ? 'hour-operations' : 'hour-levels';
+  if (track === 'hour-levels') {
+    if (title === 'Estimated water level' && short === '≈113.8 m') return item;
+    const stage = Number.parseFloat(short.replace('≈', ''));
+    const mark = document.createElement('span');
+    mark.className = 'level-mark';
+    mark.dataset.minute = minute;
+    mark.style.left = leftAt(minute);
+    mark.style.setProperty('--depth', (minStage + stageRange - stage) / stageRange);
+    item.style.removeProperty('left');
+    mark.append(item);
+    $(track).append(mark);
+    return item;
+  }
   $(track).append(item);
   return item;
 });
@@ -2069,7 +2207,7 @@ const axisGrid = axisScroller.querySelector('.event-axis');
 const sizeButton = $('timeline-size');
 let enlarged = false;
 function sizeFailureChart() {
-  if (location.hash !== '#failure-evidence') {
+  if (location.hash !== '#failure-evidence' && !window.matchMedia('(max-width: 800px)').matches) {
     axisGrid.style.removeProperty('zoom');
     sizeButton.hidden = true;
     return;
@@ -2100,6 +2238,8 @@ document.querySelector('[data-stage="breach"]').addEventListener('click', event 
 window.addEventListener('resize', sizeFailureChart);
 window.addEventListener('hashchange', sizeFailureChart);
 if (location.hash === '#failure-evidence') openFailureChart();
+else sizeFailureChart();
+
 
 const flowBalanceLink = document.querySelector('[data-stage="flow-balance"]');
 const flowBalanceNote = $('flow-balance-note');

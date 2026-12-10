@@ -1,0 +1,49 @@
+# Where did the floodwaters upstream of Zhenlong Township come from?
+
+**Zhiting Cai · GEOG 458 Final Project**
+
+[Open the interactive project](https://yuanbocai-hub.github.io/geog458-labs/final-project/)
+
+## Intention and audience
+
+When Typhoon Maysak made landfall on Hainan in July 2026, the storm brought heavy rain to the mountains around Hengzhou and Guigang, Guangxi. I wanted to trace where runoff from that rain could go. Which slopes drain toward Zhenlong Township? Where do tributaries meet, and which reservoirs do they feed? Liulan, Yunbiao and Gandao appear together in the regional view. At Liulan, the project also brings in reports of what people observed as the water rose. Following the rivers shows how places in different administrative areas can share the same drainage system.
+
+I had readers of disaster coverage in mind, including students and people familiar with the area. A reader can start with the terrain overview and use the links above the map to jump to the evidence for a particular stage of the flood. I kept place names in both English and Chinese so readers could recognise them on the map and look them up in local reports.
+
+## Design sketch
+
+```text
+Overview             Event introduction alongside a terrain map
+                          ↓
+Evidence navigation  Typhoon → Rainfall → Hillslope runoff → Channel convergence
+                               → Reservoir inflow → Inflow > Outflow → Dam failure
+                          ↓
+Regional exploration Map + daily date slider  |  Catchment statistics and comparison
+                          ↓
+River profile        Confluences → Zhenlong Township → Liulan inlet
+                          ↓
+Liulan detail        Two hourly rain maps above a shared timeline
+                     Rainfall → reported levels → dam events → estimated storage
+```
+
+On the regional map, choose a date and click a catchment or reservoir. The outline and statistics change while the map stays in place. Use **Fit river basin** when you want to see the full divide and the river it drains to. Teal marks the upstream area. Pale gold shows the additional land that drains to the downstream section in a comparison. A diamond marks a reported breach and a triangle marks overtopping. Rings mark other reported distress, and squares mark reference reservoirs.
+
+The river profile puts each confluence on the descent from the headwater to the Liulan inlet. At Liulan, the two maps compare consecutive hours, and the chart below uses the same Beijing-time axis for rainfall, water levels and dam events. Select a timeline event to read its source. [Regional map](https://yuanbocai-hub.github.io/geog458-labs/final-project/#rain) · [Liulan timeline](https://yuanbocai-hub.github.io/geog458-labs/final-project/#hours)
+
+## Data and workflow
+
+The basemap uses Sentinel-2 imagery. I used the 30 m Copernicus GLO-30 elevation grid to draw the divides and river profile. After filling depressions in the grid, I used D8 routing, which sends flow from each cell to one of its eight neighbours. OpenStreetMap river centre lines helped guide the model across flatter reaches, and HydroRIVERS gave me a way to check how the regional river network connects. I followed the Zhenlong River downstream to the Yu River so the map could show both the smaller catchments and where the receiving basin ends. [Data and methods](https://yuanbocai-hub.github.io/geog458-labs/final-project/#data-sources)
+
+The daily rainfall and rainstorm extent rasters came from FRMM-EarthPrinter-WHEWS and cover 1 to 8 July. Their native pixel spacing is 0.002778°, about 285 m east to west and 308 m north to south at Zhenlong Mountain. I used nearest-neighbour resampling to bring them onto the DEM grid and averaged the valid land cells in each catchment. I multiplied each depth by its cell area and added those amounts to estimate the volume of rain that fell. The Mapbox view uses Web Mercator, keeps the displayed rain classes and leaves gaps outside source coverage. When two mapped catchments overlap, a click selects the smaller one.
+
+For the hourly comparison, I matched relief in China Meteorological Data Service screenshots to the shaded DEM and used separate terrain patches to check the fit. I read the rainfall depths at 29 printed locations. Each 30 m land cell took its nearest reading. To get the hourly mean, I multiplied every readable depth by the area it represented and divided the total by the area with readings. I used the 30 m grid to count area. The rainfall readings themselves are several kilometres apart. From 05:00 to 06:00 on 6 July, they covered all 198.77 km² of land in the modelled Liulan catchment and gave a mean of 59.8 mm. The dots on the hourly maps let readers inspect the series at individual locations.
+
+The timeline places rainfall next to news reports, accounts from reservoir staff and the satellite-response chronology. At 02:30 on 6 July, the reported level was 111.20 m. Staff described difficulty opening the spillway gates around the scheduled 06:00 opening. The reconstruction records two breaches at 10:20. I labelled peak inflow as a proxy and the change in storage as a provisional estimate. [Liulan event evidence](https://yuanbocai-hub.github.io/geog458-labs/final-project/#failure-evidence)
+
+## Reflection and unresolved issues
+
+The comparison between confluences 2 and 4 changed how I explained the map. On 5 July, upstream area grows from 87.24 to 139.12 km², while the provisional mean rain depth moves from 127.1 to 133.2 mm. That is about 59% more land and only about 5% more rain depth. The added area received about 7.45 million m³ of rain. I put these numbers beside the coloured area between the two sections. I also folded the separate daily rainfall viewer into the regional map so the comparison and the rainfall layer would use the same date control.
+
+I tried to reconcile the daily and hourly estimates over the same catchment. The ten hours with full coverage add up to about 401 mm. The daily rasters give lower totals under the provisional conversion of 0.1 mm per raw unit. I checked coverage, screenshot alignment and how sensitive the hourly estimates were to the interpolation method. The daily scale and accumulation window still need confirmation. I kept the two products on their own time labels, left two inconsistent hourly frames blank and marked the 11:00 to 12:00 estimate with its 92.4% coverage.
+
+The terrain model traces possible routes to the reservoir. Timing and release records are incomplete, and the monitoring station at Zhenlong lost its signal. Checking the estimated gain in storage would require both a starting storage estimate and a verified curve relating reservoir elevation to storage.

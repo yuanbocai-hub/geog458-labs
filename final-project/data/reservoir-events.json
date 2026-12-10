@@ -1,0 +1,214 @@
+{
+  "events": {
+    "reservoir-1": [
+      {
+        "time": "6 Jul · approx. 10:20",
+        "event": "Dam Failure",
+        "details": "Two breaches in the event chronology.",
+        "source": "dgut"
+      }
+    ],
+    "reservoir-2": [
+      {
+        "time": "6 Jul · approx. 10:00",
+        "event": "Overtopping",
+        "details": "Timing recalled by reservoir staff.",
+        "source": "yunbiao"
+      },
+      {
+        "time": "6 Jul · approx. 10:30",
+        "event": "Dam breach",
+        "details": "Staff reported breaches at the main and auxiliary dams.",
+        "source": "yunbiao"
+      }
+    ],
+    "reservoir-3": [
+      {
+        "time": "6 Jul · approx. 08:00",
+        "event": "Landslide reported",
+        "details": "Staff reported worsening slope failure behind the control building.",
+        "source": "gandao"
+      },
+      {
+        "time": "6 Jul · hour unverified",
+        "event": "Dam breach",
+        "details": "The local water authorities documented a breach.",
+        "source": "guigang"
+      }
+    ],
+    "regional-jijing": [
+      {
+        "time": "By 7 Jul · 20:00",
+        "event": "Distress on record",
+        "details": "Regional briefing cutoff.",
+        "source": "brief"
+      },
+      {
+        "time": "July flood · hour unverified",
+        "event": "Overtopping and breach",
+        "details": "Documented in the emergency works notice.",
+        "source": "jijing"
+      }
+    ],
+    "regional-sancha": [
+      {
+        "time": "6 Jul · report, hour unverified",
+        "event": "Distress reported",
+        "details": "A breach is recorded in the project reconstruction. The published warning records distress.",
+        "source": "sancha"
+      }
+    ],
+    "regional-baihe": [
+      {
+        "time": "7 Jul · briefing",
+        "event": "Main dam overtopping",
+        "details": "The Nanning briefing reported overtopping at Baihe Reservoir.",
+        "source": "nanning"
+      }
+    ],
+    "baihe-aux": [
+      {
+        "time": "July flood · time unverified",
+        "event": "No. 2 auxiliary dam breached",
+        "details": "Breach in the project reconstruction. The public briefing describes reservoir-level overtopping.",
+        "source": null
+      }
+    ],
+    "regional-wusi": [
+      {
+        "time": "13 Nov · notice published",
+        "event": "Dam-toe and canal repairs",
+        "details": "The works notice documents damage. The incident date and hour are unverified.",
+        "source": "wusi"
+      }
+    ],
+    "reference-liuwang": [
+      {
+        "time": "6 Jul · morning",
+        "event": "Overtopping reported",
+        "details": "Morning report. The exact hour is unverified.",
+        "source": "morning"
+      }
+    ],
+    "reference-pinglong": [
+      {
+        "time": "6 Jul · hour unverified",
+        "event": "Reservoir-bank distress",
+        "details": "The repair notice identifies the reservoir banks as the affected structure.",
+        "source": "pinglong"
+      }
+    ],
+    "reference-beitan": [
+      {
+        "time": "Time unverified",
+        "event": "Release in project records",
+        "details": "",
+        "source": null
+      }
+    ],
+    "reference-wangtiantang": [
+      {
+        "time": "8 Jul · warning reported",
+        "event": "Flood release warning",
+        "details": "The warning is a publication record.",
+        "source": "warning"
+      }
+    ],
+    "reference-niangshan": [
+      {
+        "time": "8 Jul · warning reported",
+        "event": "Flood release warning",
+        "details": "The published notice concerns release operations.",
+        "source": "warning"
+      },
+      {
+        "time": "9 Jul · clarification",
+        "event": "Breach claim denied",
+        "details": "",
+        "source": "clarification"
+      }
+    ],
+    "reference-shiniu": [
+      {
+        "time": "By 7 Jul · 20:00",
+        "event": "Distress on record",
+        "details": "The regional briefing listed an alert. The failure mechanism was unspecified.",
+        "source": "brief"
+      },
+      {
+        "time": "6 Jul · statement",
+        "event": "Breach and overtopping claims denied",
+        "details": "",
+        "source": "clarification"
+      }
+    ],
+    "reference-dakai": [
+      {
+        "time": "By 7 Jul · 20:00",
+        "event": "Distress on record",
+        "details": "The regional briefing listed an alert. The failure mechanism was unspecified.",
+        "source": "brief"
+      },
+      {
+        "time": "6 Jul · statement",
+        "event": "Breach claim denied",
+        "details": "",
+        "source": "clarification"
+      }
+    ]
+  },
+  "sources": {
+    "dgut": {
+      "title": "DGUT satellite response chronology",
+      "url": "https://eslab.dgut.edu.cn/posts/guang-xi-heng-zhou-liu-lan-shui-ku-fa-sheng"
+    },
+    "yunbiao": {
+      "title": "Beijing News · reservoir staff interview",
+      "url": "https://m.bjnews.com.cn/detail/1783337909129774.html"
+    },
+    "gandao": {
+      "title": "Guangxi Daily · staff account",
+      "url": "https://www.gxnews.com.cn/staticpages/20260803/newgx6a6fface-21976859.shtml"
+    },
+    "guigang": {
+      "title": "Guigang Daily · water authorities",
+      "url": "https://www.ggnews.com.cn/news/yaowen/2026-07-10/128585.html"
+    },
+    "brief": {
+      "title": "Xinhua · regional briefing, 7 July",
+      "url": "https://www1.xinhuanet.com/20260707/0ce8972e85804f1bb433641aa0b23176/c.html"
+    },
+    "nanning": {
+      "title": "Nanning flood briefing, 7 July",
+      "url": "https://nn.bendibao.com/news/202677/79770.shtm"
+    },
+    "morning": {
+      "title": "Xinhua · morning reports, 6 July",
+      "url": "https://www1.xinhuanet.com/local/20260706/cb6831fca6df4f059ce2a6f2e49858ad/c.html"
+    },
+    "jijing": {
+      "title": "Jijing emergency works notice",
+      "url": "https://guangxi.jianyu360.cn/jybx/20260929_26092889616526.html"
+    },
+    "sancha": {
+      "title": "Hengzhou notice · quoted by China Newsweek",
+      "url": "https://www.inewsweek.cn/society/2026-07-08/30987.shtml"
+    },
+    "wusi": {
+      "title": "Wusi emergency works notice",
+      "url": "https://m.bidcenter.com.cn/news-1-453827937.html"
+    },
+    "pinglong": {
+      "title": "Pinglong water-damage repair notice",
+      "url": "https://www.ixbang.com/bid/detail/EA7D462FC1D2057764B8C2A42F317648.html"
+    },
+    "warning": {
+      "title": "Guangxi News · flood-release warning",
+      "url": "https://v.gxnews.com.cn/sp/21967427"
+    },
+    "clarification": {
+      "title": "Guangxi Daily · statement on reported breaches",
+      "url": "https://www.ctdsb.net/c1716_202607/2794156.html"
+    }
+  }
+}

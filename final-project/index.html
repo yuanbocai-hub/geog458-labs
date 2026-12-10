@@ -615,7 +615,25 @@ html {scroll-padding-top:var(--evidence-nav-height, 40px)}
   #hours .hour-panel header {font-size:.82rem}
   #hours .hour-panel .panel-mean {font-size:.73rem}
 }
-</style></head>
+</style><style>
+.raster-explorer{padding:.55rem 1rem;background:#fbfaf3;border-top:1px solid var(--line)}
+.raster-explorer>summary{cursor:pointer;color:#27594f;font-size:.89rem;font-weight:700}
+.raster-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem;margin:.65rem 0 .45rem;font-size:.8rem}
+.raster-controls label{display:flex;align-items:center;gap:.4rem}
+.raster-controls select,.raster-controls button{padding:.24rem .44rem}
+.raster-map{width:100%;height:clamp(320px,43vw,490px);background:#e4eae2;border:1px solid #b3c4ba;border-radius:5px;overflow:hidden}
+.raster-meta{margin:.4rem 0 .2rem;color:#405960;font-size:.75rem;line-height:1.4}
+.raster-legend{display:flex;align-items:center;gap:.4rem .65rem;flex-wrap:wrap;font-size:.75rem;color:#344f53;margin:.55rem 0}
+.raster-legend .raster-ramp{display:flex;gap:1px;flex-wrap:wrap}
+.raster-legend .raster-ramp span{display:inline-flex;align-items:center;min-height:1.1rem;font-size:.66rem;color:#13252a;background:#f1f3ea;padding-right:.2rem}
+.raster-legend i{display:inline-block;width:.7rem;height:1rem;margin-right:.14rem}
+.raster-site{font:650 .67rem/1.2 Inter,sans-serif;color:#fffdf0;text-shadow:0 1px 2px #142d28,1px 1px 3px #142d28,-1px -1px 2px #142d28;pointer-events:none;white-space:nowrap}
+.raster-wide .raster-site span{display:none}
+.raster-site::before{content:"";display:inline-block;width:.4rem;height:.4rem;border-radius:50%;background:#fff3cb;border:1px solid #1f4339;margin-right:.2rem}
+#raster-viewer .mapboxgl-ctrl button{border:0;padding:0}
+</style>
+<script defer src="./mapbox-rainfall/viewer.js"></script>
+</head>
 <body>
 <header class="site-header">
   <a href="#top" class="brand">Zhenlong Mountain Flood Reconstruction</a>
@@ -686,6 +704,17 @@ html {scroll-padding-top:var(--evidence-nav-height, 40px)}
               <div class="ticks" id="rain-dates" role="group" aria-label="Select rainfall file date"><button type="button" data-day="0" aria-label="1 July">7/1</button><button type="button" data-day="1" aria-label="2 July">7/2</button><button type="button" data-day="2" aria-label="3 July">7/3</button><button type="button" data-day="3" aria-label="4 July">7/4</button><button type="button" data-day="4" aria-label="5 July">7/5</button><button type="button" data-day="5" aria-label="6 July">7/6</button><button type="button" data-day="6" aria-label="7 July">7/7</button><button type="button" data-day="7" aria-label="8 July">7/8</button></div>
             </div>
           </section>
+          <details class="raster-explorer" id="raster-viewer">
+            <summary>Explore daily rainfall in Mapbox GL JS</summary>
+            <div class="raster-controls">
+              <label for="raster-date">Rainfall file date <select id="raster-date"></select></label>
+              <button type="button" id="raster-fit" disabled>Fit raster coverage</button>
+            </div>
+            <div class="raster-map" id="raster-mapbox" role="region" aria-label="Mapbox GL JS regional daily rainfall map"></div>
+            <div class="raster-legend" id="raster-legend" aria-label="Daily rainfall depth in provisional millimetres"></div>
+            <p id="raster-status" class="raster-meta" role="status"></p>
+            <p class="raster-meta">FRMM-EarthPrinter-WHEWS · 250 m daily rainfall · mm provisional. NoData and values below 1 mm appear transparent.</p>
+          </details>
         </div>
         <aside class="inspector" aria-label="Catchment explorer">
           <details id="section-compare" class="section-compare" open>
@@ -916,6 +945,7 @@ html {scroll-padding-top:var(--evidence-nav-height, 40px)}
     <p>Channel paths and catchments use the 30 m Copernicus GLO-30 DEM and D8 flow directions. The section near Zhenlong Township 镇龙乡 is a modeled point on the main river. The exact gauge location remains unverified. Reservoir totals include tributaries that drain into the same reservoir. The profile ends at the main inlet of Liulan Reservoir 六蓝水库.</p>
     <p>Rainfall estimates provisionally use 0.1 mm per raw raster unit. Catchment statistics aggregate values on the projected 30 m DEM grid. Area means exclude missing cells. Rainfall volume measures rain falling on the catchment surface. The 5 km share is the percentage of daily catchment rainfall volume falling within 5 km along modeled flow paths. At Liulan, Yunbiao and Gandao, each land cell drains to its first point of entry into the modeled reservoir water surface. Other analyzed sites use a single modeled outlet. The longest path runs from the most distant upstream cell to its drainage endpoint. Its mean gradient is the elevation drop along that path divided by its horizontal path length.</p>
     <p>The Huanglian–Liyu divide uses an expanded 30 m Copernicus GLO-30 grid, depression filling and D8 routing. The documented Liyu outlet into the Yu River at Guigang defines the downstream end. OpenStreetMap river centerlines condition the low-gradient Guigang reach. HydroRIVERS and the local environmental report help check connectivity and area. <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://oss.yanshougs.com/6d848bdb99d871c7c9601d4b001256aa.pdf#page=17">Local hydrology</a></p>
+    <p>The supplementary Mapbox GL JS raster viewer uses Web Mercator rasters reprojected from the regional map’s WGS 84 / UTM zone 49N imagery. The daily controls switch the georeferenced raster with <code>ImageSource.updateImage()</code>.</p>
     <p>FRMM-EarthPrinter-WHEWS supplies the 250 m daily rainfall depth and rainstorm extent GeoTIFFs. The daily depth and rainstorm layers use nearest-neighbour reprojection of the original raster files. Rainfall follows valid source coverage across the expanded map. The unexpanded neighbouring basins still use their earlier analysis extent.</p>
     <p>The Zhenlong River (Yunbiao River) divide uses the same 30 m drainage method. The mapped reaches around Liulan, Yunbiao, and Gandao connect to its outlet near Tantou, Yunbiao Town. OpenStreetMap centerlines guide drainage across the flat reach at the Yu River confluence. The enclosing divide and upstream traces follow the terrain model. <a href="https://www.openstreetmap.org/node/528918839">Zhenlong–Yu confluence</a> · <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a></p>
     <p>The 30 m drainage model delineates the Shidiao divide to its Dongban confluence and the Dongban divide to the Yu River. Sancha and Shuiyan drain to the Shidiao. Baihe lies upstream on the Dongban system. Public river linework anchors the confluences and conditions the lower reaches. <a href="https://www.openstreetmap.org/node/3909515515">Shidiao–Dongban confluence</a> · <a href="https://www.openstreetmap.org/node/528916884">Dongban–Yu confluence</a> · <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a></p>
@@ -1423,6 +1453,9 @@ function renderDay() {
   for (const button of $('#rain-dates').children) button.setAttribute('aria-pressed', String(Number(button.dataset.day) === day));
   $('#active-date').textContent=data.dates[day];
   $('#active-date').dateTime=data.dates[day];
+  document.dispatchEvent(new CustomEvent('zhenlong:rain-date', {
+    detail: {index: day, date: data.dates[day]}
+  }));
   if (comparePanel.open) renderComparison();
   const record=selected.rain[day];
   const isRiverConfluence=selected.kind==='river-confluence';

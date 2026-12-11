@@ -6,9 +6,13 @@
 
 ## Intention and audience
 
-When Typhoon Maysak made landfall on Hainan in July 2026, the storm brought heavy rain to the mountains around Hengzhou and Guigang, Guangxi. I wanted to trace where runoff from that rain could go. Which slopes drain toward Zhenlong Township? Where do tributaries meet, and which reservoirs do they feed? Liulan, Yunbiao and Gandao appear together in the regional view. At Liulan, the project also brings in reports of what people observed as the water rose. Following the rivers shows how places in different administrative areas can share the same drainage system.
+After Typhoon Maysak made landfall on Hainan in July 2026, heavy rain fell in the mountains around Hengzhou and Guigang, Guangxi. During the flood, I worked with a disaster response platform and collected reservoir water-level records, timelines of dam incidents, rainfall and flow data, and government notices. Those records gave me a starting point for a forensic reconstruction of the flood.
 
-I had readers of disaster coverage in mind, including students and people familiar with the area. A reader can start with the terrain overview and use the links above the map to jump to the evidence for a particular stage of the flood. I kept place names in both English and Chinese so readers could recognise them on the map and look them up in local reports.
+I wanted to see where runoff from the rain could go. Which slopes drain toward Zhenlong Township? Where do the tributaries meet, and which reservoirs do they feed? The regional map shows Liulan, Yunbiao and Gandao together. Following the rivers also shows how places in different administrative areas can share the same drainage system.
+
+Rainfall depth, reservoir inflow and reservoir water level each describe a different part of the flood. Estimating river discharge from water level requires a stage–discharge rating curve for the gauging site, and the records I had did not support a reliable estimate of how much water reached Liulan at each hour. I used the maps and river profile to show where rain fell and where runoff could travel. On the timeline, readers can compare hourly rainfall with reported reservoir levels and accounts of what people saw as the water rose. I labelled the inflow estimates separately.
+
+I wrote for people who follow disaster coverage, including prospective volunteers with disaster response NGOs or platforms and researchers studying the event. Readers can start with the terrain overview and use the links above the map to find the evidence for a particular stage of the flood. I kept place names in English and Chinese so readers could recognise them on the map and look them up in local reports.
 
 ## Design sketch
 
